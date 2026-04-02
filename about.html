@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | CommunityHub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@700&family=Playfair+Display:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="Main.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── About-page specific styles ── */
+    .about-section {
+      padding: 60px 0;
+    }
+    .about-section:nth-child(even) {
+      background-color: var(--clr-bg-alt);
+    }
+    .about-section:nth-child(odd) {
+      background-color: var(--clr-bg);
+    }
+
+    .about-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .feature-card {
+      background: var(--clr-surface);
+      border: 1.5px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      height: 100%;
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .feature-card-icon {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+    .feature-card h5 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--clr-heading);
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: .9rem;
+      color: var(--clr-body);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .page-structure-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--clr-border);
+    }
+    .page-structure-step:last-child { border-bottom: none; }
+    .step-number {
+      width: 40px; height: 40px;
+      background: var(--clr-primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+    .step-content h6 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--clr-heading);
+      margin-bottom: 4px;
+      font-size: .95rem;
+    }
+    .step-content p {
+      font-size: .88rem;
+      color: var(--clr-body);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .step-content a {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--clr-primary);
+    }
+
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--clr-surface);
+      border: 1.5px solid var(--clr-border);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--clr-body);
+    }
+
+    .team-card {
+      background: var(--clr-surface);
+      border: 1.5px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+    }
+    .team-avatar {
+      width: 64px; height: 64px;
+      background: var(--clr-primary);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 14px;
+      color: #fff;
+    }
+    .team-card h6 {
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--clr-heading);
+      margin-bottom: 4px;
+    }
+    .team-card p {
+      font-size: .82rem;
+      color: var(--clr-muted);
+      margin: 0;
+    }
+
+    .callout-banner {
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-dk));
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+    }
+    .callout-banner h3 {
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+    .callout-banner p {
+      color: rgba(255,255,255,.82);
+      font-size: .95rem;
+      margin-bottom: 0;
+    }
+    .btn-callout {
+      background: #fff;
+      color: var(--clr-primary-dk);
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 24px;
+      font-size: .9rem;
+      transition: all var(--ease);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-callout:hover {
+      background: var(--clr-accent);
+      color: var(--clr-heading);
+      transform: translateY(-1px);
+    }
+  </style>
+  <link rel="stylesheet" href="animations.css" />
+<link rel="stylesheet" href="emergency.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════ NAVBAR ══════════════════════════════ -->
+  <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-geo-alt-fill brand-icon"></i>
+        <span class="brand-name">CommunityHub</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="bi bi-house me-1"></i>Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="resources.html">
+              <i class="bi bi-grid me-1"></i>Resources
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="map-calendar.html">
+              <i class="bi bi-map me-1"></i>Map &amp; Events
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="favorites.html">
+              <i class="bi bi-heart-fill me-1"></i>Saved
+            </a>
+          </li>
+                    <li class="nav-item"><a class="nav-link d-flex align-items-center gap-1" href="stats.html"><i class="bi bi-bar-chart-fill me-1"></i>Impact</a></li>
+<li class="nav-item">
+            <a class="nav-link active" href="about.html">
+              <i class="bi bi-info-circle me-1"></i>About
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="references.html">
+              <i class="bi bi-journal-bookmark me-1"></i>References
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+  <section class="page-hero">
+    <div class="hero-mesh"></div>
+    <div class="container hero-content">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <span class="eyebrow-tag">TSA Webmaster 2026</span>
+          <h1 class="page-title">About CommunityHub</h1>
+          <p class="page-subtitle">Learn how this website was built, what it does, and how to navigate it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ MISSION ══════════════════════════════ -->
+  <section class="about-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="eyebrow-tag">Our Mission</span>
+          <h2 class="section-title mt-3">Connecting Residents with Community Resources</h2>
+          <p class="mt-3" style="color:var(--clr-body); line-height:1.75;">
+            CommunityHub is a free, public-facing web directory built to help residents of Monroe Township, NJ — and the surrounding Middlesex County area — quickly find the local services they need. Whether someone is looking for food assistance, health care, housing support, youth programs, or emergency services, this site makes it easy to search, filter, and get directions.
+          </p>
+          <p style="color:var(--clr-body); line-height:1.75;">
+            The site was designed with accessibility and usability in mind: resources are clearly categorized, every entry includes hours, contact info, and eligibility details, and the interactive map lets users see exactly where each organization is located relative to their current position.
+          </p>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="feature-card">
+                <div class="feature-card-icon cat-food">🍽️</div>
+                <h5>8 Categories</h5>
+                <p>Food, Health, Housing, Education, Employment, Senior, Family, and Crisis resources.</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="feature-card">
+                <div class="feature-card-icon cat-health">📍</div>
+                <h5>Interactive Map</h5>
+                <p>Every resource is pinned on a live Leaflet.js map with distance filtering.</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="feature-card">
+                <div class="feature-card-icon cat-education">📅</div>
+                <h5>Events Calendar</h5>
+                <p>A month-view calendar shows upcoming community events with category color coding.</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="feature-card">
+                <div class="feature-card-icon cat-family">❤️</div>
+                <h5>Save Resources</h5>
+                <p>Bookmark any resource to your personal Saved list for quick future access.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ SITE STRUCTURE ══════════════════════════════ -->
+  <section class="about-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center mb-5">
+          <span class="eyebrow-tag">Site Map</span>
+          <h2 class="section-title mt-3">How the Website is Organized</h2>
+          <p class="section-subtitle">Five pages work together as a single connected experience.</p>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="page-structure-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h6>Homepage — <code>index.html</code></h6>
+              <p>The landing page for the site. Introduces Monroe Township's community hub, features a hero banner, a "What We're About" section, three category preview cards linking into the directory, and a photo gallery. The green navbar and footer established here carry through the whole site.</p>
+              <a href="index.html"><i class="bi bi-arrow-right me-1"></i>Go to Homepage</a>
+            </div>
+          </div>
+          <div class="page-structure-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h6>Resources Directory — <code>resources.html</code></h6>
+              <p>The main directory of community resources. Users can search by keyword, filter by category, cost, availability, and distance from their location, and sort results. Each resource card links to a full detail page. A "Suggest a Resource" form is included at the bottom.</p>
+              <a href="resources.html"><i class="bi bi-arrow-right me-1"></i>Go to Resources</a>
+            </div>
+          </div>
+          <div class="page-structure-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h6>Resource Detail — <code>resource-detail.html</code></h6>
+              <p>A dedicated detail page for each individual resource, opened via URL parameter (e.g. <code>?id=1</code>). Shows full description, services offered, eligibility, hours of operation, contact info, cost details, and languages served. Resources can be saved from this page.</p>
+              <a href="resource-detail.html?id=1"><i class="bi bi-arrow-right me-1"></i>View an Example</a>
+            </div>
+          </div>
+          <div class="page-structure-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h6>Map &amp; Events — <code>map-calendar.html</code></h6>
+              <p>Two views in one page, toggled by a tab switcher. The Map view renders all resources as color-coded markers on an interactive Leaflet.js map with a category filter bar and a synced sidebar list. The Calendar view shows a month-view grid with event chips color-coded by category and a detail panel on the side.</p>
+              <a href="map-calendar.html"><i class="bi bi-arrow-right me-1"></i>Go to Map &amp; Events</a>
+            </div>
+          </div>
+          <div class="page-structure-step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <h6>Saved Resources — <code>favorites.html</code></h6>
+              <p>Displays all resources the user has bookmarked via the heart button on any card or detail page. Saved state is stored in <code>localStorage</code> so it persists across visits. Users can remove individual saves or clear all at once.</p>
+              <a href="favorites.html"><i class="bi bi-arrow-right me-1"></i>Go to Saved</a>
+            </div>
+          </div>
+          <div class="page-structure-step">
+            <div class="step-number">6</div>
+            <div class="step-content">
+              <h6>About — <code>about.html</code></h6>
+              <p>This page. Explains the site's purpose, structure, technology stack, and team.</p>
+            </div>
+          </div>
+          <div class="page-structure-step">
+            <div class="step-number">7</div>
+            <div class="step-content">
+              <h6>References — <code>references.html</code></h6>
+              <p>Source citations for all content, data, images, and third-party libraries used in the project, plus required competition documentation.</p>
+              <a href="references.html"><i class="bi bi-arrow-right me-1"></i>Go to References</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ TECHNOLOGY ══════════════════════════════ -->
+  <section class="about-section">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-7">
+          <span class="eyebrow-tag">Technology</span>
+          <h2 class="section-title mt-3">Built With</h2>
+          <p class="section-subtitle">All code written by our team. Third-party libraries used only for UI utilities.</p>
+        </div>
+      </div>
+      <div class="row g-3 justify-content-center">
+        <div class="col-lg-10">
+          <div class="row g-3">
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="feature-card">
+                <div class="feature-card-icon cat-health">🌐</div>
+                <h5>HTML5 &amp; CSS3</h5>
+                <p>All pages are hand-written semantic HTML5. Styling uses CSS custom properties (variables) for consistent theming across every page from a single file.</p>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="feature-card">
+                <div class="feature-card-icon cat-education">⚡</div>
+                <h5>Vanilla JavaScript</h5>
+                <p>All interactivity — filtering, search, favorites, map rendering, calendar generation, and URL routing — is written in plain JavaScript with no frameworks.</p>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="feature-card">
+                <div class="feature-card-icon cat-housing">🥾</div>
+                <h5>Bootstrap 5</h5>
+                <p>Used for responsive grid layout, navbar collapse behavior, and utility classes. License: MIT. No Bootstrap JS components were used beyond collapse.</p>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="feature-card">
+                <div class="feature-card-icon cat-food">🗺️</div>
+                <h5>Leaflet.js</h5>
+                <p>Open-source JavaScript library for the interactive map. Renders custom SVG markers, handles geolocation, and powers the "Locate Me" feature. License: BSD 2-Clause.</p>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="feature-card">
+                <div class="feature-card-icon cat-senior">🔤</div>
+                <h5>Google Fonts</h5>
+                <p>IBM Plex Serif (headings/brand) and DM Sans (body text) are loaded via Google Fonts. License: SIL Open Font License.</p>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4">
+              <div class="feature-card">
+                <div class="feature-card-icon cat-family">🖼️</div>
+                <h5>Bootstrap Icons</h5>
+                <p>SVG icon set used throughout the UI for navigation, cards, and detail pages. Over 1,900 icons. License: MIT.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center mt-4">
+        <div class="col-lg-10">
+          <div style="background:var(--clr-surface); border:1.5px solid var(--clr-border); border-radius:var(--radius-md); padding:20px 24px;">
+            <p class="mb-2" style="font-weight:700; font-size:.85rem; color:var(--clr-heading); text-transform:uppercase; letter-spacing:.06em;">Key JavaScript Files</p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="tech-pill"><i class="bi bi-file-code"></i> data.js — all resource data</span>
+              <span class="tech-pill"><i class="bi bi-file-code"></i> script.js — resources page logic</span>
+              <span class="tech-pill"><i class="bi bi-file-code"></i> detail.js — resource detail page</span>
+              <span class="tech-pill"><i class="bi bi-file-code"></i> map-calendar.js — map &amp; calendar</span>
+              <span class="tech-pill"><i class="bi bi-file-code"></i> favorites.js — saved page logic</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ DESIGN ══════════════════════════════ -->
+  <section class="about-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <span class="eyebrow-tag">Design System</span>
+          <h2 class="section-title mt-3">Color &amp; Typography</h2>
+          <p class="mt-3" style="color:var(--clr-body); line-height:1.75;">
+            The entire site is themed through a single set of CSS custom properties in <code>styles.css</code>. The primary green palette is taken from Monroe Township's official branding. Changing just the root color variables would retheme every page simultaneously.
+          </p>
+          <p style="color:var(--clr-body); line-height:1.75;">
+            IBM Plex Serif is used for display headings and the brand name, giving the site a civic, trustworthy feel. DM Sans is used for all body text and UI elements for clean readability at small sizes.
+          </p>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-12">
+              <div style="background:var(--clr-surface); border:1.5px solid var(--clr-border); border-radius:var(--radius-md); padding:20px 24px;">
+                <p class="mb-3" style="font-weight:700; font-size:.8rem; text-transform:uppercase; letter-spacing:.07em; color:var(--clr-muted);">Color Palette</p>
+                <div class="d-flex flex-wrap gap-2">
+                  <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--clr-body);">
+                    <div style="width:28px;height:28px;background:#77b577;border-radius:6px;"></div>Primary
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--clr-body);">
+                    <div style="width:28px;height:28px;background:#559055;border-radius:6px;"></div>Primary Dark
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--clr-body);">
+                    <div style="width:28px;height:28px;background:#EEFFE5;border-radius:6px;border:1px solid #c5ddc5;"></div>Background Alt
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--clr-body);">
+                    <div style="width:28px;height:28px;background:#f59e0b;border-radius:6px;"></div>Accent
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--clr-body);">
+                    <div style="width:28px;height:28px;background:#1a2e1a;border-radius:6px;"></div>Heading
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--clr-body);">
+                    <div style="width:28px;height:28px;background:#3a5248;border-radius:6px;"></div>Body Text
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div style="background:var(--clr-surface); border:1.5px solid var(--clr-border); border-radius:var(--radius-md); padding:20px 24px;">
+                <p class="mb-3" style="font-weight:700; font-size:.8rem; text-transform:uppercase; letter-spacing:.07em; color:var(--clr-muted);">Typography</p>
+                <p style="font-family:'IBM Plex Serif',serif; font-size:1.5rem; font-weight:700; color:var(--clr-heading); margin:0 0 8px;">IBM Plex Serif — Headings &amp; Brand</p>
+                <p style="font-family:'DM Sans',sans-serif; font-size:1rem; color:var(--clr-body); margin:0;">DM Sans — Body text, labels, and UI elements</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ CTA ══════════════════════════════ -->
+  <section class="about-section">
+    <div class="container">
+      <div class="callout-banner d-flex flex-wrap align-items-center justify-content-between gap-4">
+        <div>
+          <h3>Ready to explore the directory?</h3>
+          <p>Browse all community resources, filter by category, and save the ones you need.</p>
+        </div>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="resources.html" class="btn-callout">Browse Resources</a>
+          <a href="map-calendar.html" class="btn-callout">View the Map</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h5 class="footer-brand"><i class="bi bi-geo-alt-fill me-2"></i>CommunityHub</h5>
+          <p class="footer-text">Monroe Township Community Resource Hub — connecting residents with local organizations, programs, and services.</p>
+          <p class="footer-text" style="margin-top:6px;">1 Municipal Plaza, Monroe Township, NJ 08831 &bull; (732) 521-4400</p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="footer-heading">Navigate</h6>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="bi bi-house me-2"></i>Home</a></li>
+            <li><a href="resources.html"><i class="bi bi-grid me-2"></i>Resources</a></li>
+            <li><a href="map-calendar.html"><i class="bi bi-map me-2"></i>Map &amp; Events</a></li>
+            <li><a href="favorites.html"><i class="bi bi-heart me-2"></i>Saved Resources</a></li>
+            <li><a href="about.html"><i class="bi bi-info-circle me-2"></i>About</a></li>
+            <li><a href="references.html"><i class="bi bi-journal-bookmark me-2"></i>References</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="footer-heading">Contact</h6>
+          <ul class="footer-links">
+            <li><a href="tel:7325214400"><i class="bi bi-telephone me-2"></i>Main Office: 732-521-4400</a></li>
+            <li><a href="mailto:info@monroetwp.com"><i class="bi bi-envelope me-2"></i>info@monroetwp.com</a></li>
+            <li><a href="https://www.facebook.com/TownshipOfMonroe/" target="_blank"><i class="bi bi-facebook me-2"></i>Facebook</a></li>
+            <li><a href="https://www.instagram.com/thetownshipofmonroe/" target="_blank"><i class="bi bi-instagram me-2"></i>Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-hr" />
+      <p class="footer-copy text-center">&copy; 2026 CommunityHub — Monroe Township, NJ</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const nav = document.getElementById("mainNav");
+    if (nav) {
+      window.addEventListener("scroll", () => {
+        nav.style.boxShadow = window.scrollY > 5 ? "0 4px 28px rgba(0,0,0,.35)" : "";
+      }, { passive: true });
+    }
+  </script>
+  <script src="animations.js" defer></script>
+<script src="emergency.js" defer></script>
+</body>
+</html>

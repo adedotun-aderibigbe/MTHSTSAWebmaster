@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resource Detail | CommunityHub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@700&family=Playfair+Display:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="animations.css" />
+<link rel="stylesheet" href="emergency.css" />
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-geo-alt-fill brand-icon"></i>
+        <span class="brand-name">CommunityHub</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="bi bi-house me-1"></i>Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="resources.html">
+              <i class="bi bi-grid me-1"></i>Resources
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="map-calendar.html">
+              <i class="bi bi-map me-1"></i>Map &amp; Events
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center gap-1" href="favorites.html">
+              <i class="bi bi-heart-fill me-1"></i>Saved
+              <span class="fav-nav-badge" style="display:none">0</span>
+            </a>
+          </li>
+                    <li class="nav-item"><a class="nav-link d-flex align-items-center gap-1" href="stats.html"><i class="bi bi-bar-chart-fill me-1"></i>Impact</a></li>
+<li class="nav-item">
+            <a class="nav-link d-flex align-items-center gap-1" href="about.html">
+              <i class="bi bi-book-fill"></i>About
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center gap-1" href="references.html">
+              <i class="bi bi-file-earmark-minus"></i>References
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════ NOT FOUND STATE (hidden until JS decides) ══════════════ -->
+  <div id="notFoundState" class="not-found-state d-none">
+    <div class="container text-center">
+      <i class="bi bi-exclamation-circle"></i>
+      <h2>Resource Not Found</h2>
+      <p>The resource you're looking for doesn't exist or may have been removed.</p>
+      <a href="resources.html" class="btn btn-primary">← Back to Directory</a>
+    </div>
+  </div>
+
+  <!-- ══════════════ DETAIL CONTENT (populated by detail.js) ══════════════ -->
+  <div id="detailContent">
+
+    <!-- HERO BAND -->
+    <section class="detail-hero" id="detailHero">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+
+          <!-- Back button -->
+          <a href="resources.html" class="btn btn-sm detail-back-btn">
+            <i class="bi bi-arrow-left me-1"></i>Back to Directory
+          </a>
+
+          <!-- Favorite button -->
+          <button class="btn btn-sm detail-fav-btn" id="detailFavBtn" data-id="">
+            <i class="bi bi-heart me-1" id="detailFavIcon"></i>
+            <span id="detailFavLabel">Save Resource</span>
+          </button>
+        </div>
+
+        <div class="detail-hero-body mt-4">
+          <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+            <div class="detail-cat-icon" id="detailCatIcon"></div>
+            <div>
+              <span class="detail-category-badge" id="detailCatBadge"></span>
+            </div>
+          </div>
+          <h1 class="detail-org-name" id="detailOrgName">Loading…</h1>
+          <p class="detail-short-desc" id="detailShortDesc"></p>
+          <div class="detail-hero-meta d-flex flex-wrap gap-3 mt-3" id="detailHeroMeta">
+            <!-- phone, hours, distance injected here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ MAIN DETAIL BODY ══ -->
+    <section class="detail-body">
+      <div class="container">
+        <div class="row g-4">
+
+          <!-- LEFT: Description + Services + Eligibility + How to Apply -->
+          <div class="col-lg-7">
+
+            <!-- About -->
+            <div class="detail-section-card">
+              <h3 class="detail-section-title"><i class="bi bi-info-circle me-2"></i>About This Resource</h3>
+              <p class="detail-full-desc" id="detailFullDesc"></p>
+            </div>
+
+            <!-- Services -->
+            <div class="detail-section-card">
+              <h3 class="detail-section-title"><i class="bi bi-check2-circle me-2"></i>Services Offered</h3>
+              <ul class="detail-services-list" id="detailServicesList"></ul>
+            </div>
+
+            <!-- Eligibility -->
+            <div class="detail-section-card">
+              <h3 class="detail-section-title"><i class="bi bi-person-check me-2"></i>Eligibility</h3>
+              <p id="detailEligibility"></p>
+            </div>
+
+            <!-- How to Apply -->
+            <div class="detail-section-card">
+              <h3 class="detail-section-title"><i class="bi bi-clipboard-check me-2"></i>How to Access This Resource</h3>
+              <p id="detailHowToApply"></p>
+            </div>
+
+            <!-- Associated Links -->
+            <div id="linksContainer" class="detail-section-card">
+              <h3 class="detail-section-title"><i class="bi bi-link"></i> Associated Links</h3>
+            </div>
+
+          </div>
+
+          <!-- RIGHT: Contact + Hours + Cost -->
+          <div class="col-lg-5">
+
+            <!-- Contact Info -->
+            <div class="detail-section-card detail-contact-card">
+              <h3 class="detail-section-title"><i class="bi bi-telephone me-2"></i>Contact Information</h3>
+              <div class="contact-list" id="detailContactList">
+                <!-- injected by detail.js -->
+              </div>
+            </div>
+
+            <!-- Hours -->
+            <div class="detail-section-card">
+              <h3 class="detail-section-title"><i class="bi bi-clock me-2"></i>Hours of Operation</h3>
+              <table class="hours-table w-100" id="detailHoursTable">
+                <!-- injected by detail.js -->
+              </table>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Back + Favorite footer bar -->
+        <div class="detail-action-bar d-flex flex-wrap gap-3 justify-content-between align-items-center mt-5">
+          <a href="resources.html" class="btn btn-outline-secondary detail-back-btn-bottom">
+            <i class="bi bi-arrow-left me-1"></i>Back to Directory
+          </a>
+          <div class="d-flex gap-2 flex-wrap">
+            <!-- <button class="btn btn-outline-primary detail-fav-btn-bottom" id="detailFavBtnBottom">
+              <i class="bi bi-heart me-1" id="detailFavIconBottom"></i>
+              <span id="detailFavLabelBottom">Save Resource</span>
+            </button> -->
+            <a href="favorites.html" class="btn btn-light">
+              <i class="bi bi-heart-fill me-1"></i>View All Saved
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /#detailContent -->
+
+  <!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h5 class="footer-brand"><i class="bi bi-geo-alt-fill me-2"></i>CommunityHub</h5>
+          <p class="footer-text">Monroe Township Community Resource Hub — connecting residents with local organizations, programs, and services.</p>
+          <p class="footer-text" style="margin-top:6px;">1 Municipal Plaza, Monroe Township, NJ 08831 &bull; (732) 521-4400</p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="footer-heading">Navigate</h6>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="bi bi-house me-2"></i>Home</a></li>
+            <li><a href="resources.html"><i class="bi bi-grid me-2"></i>Resources</a></li>
+            <li><a href="map-calendar.html"><i class="bi bi-map me-2"></i>Map &amp; Events</a></li>
+            <li><a href="favorites.html"><i class="bi bi-heart me-2"></i>Saved Resources</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="footer-heading">Contact</h6>
+          <ul class="footer-links">
+            <li><a href="tel:7325214400"><i class="bi bi-telephone me-2"></i>Main Office: 732-521-4400</a></li>
+            <li><a href="mailto:info@monroetwp.com"><i class="bi bi-envelope me-2"></i>info@monroetwp.com</a></li>
+            <li><a href="https://www.facebook.com/TownshipOfMonroe/" target="_blank"><i class="bi bi-facebook me-2"></i>Facebook</a></li>
+            <li><a href="https://www.instagram.com/thetownshipofmonroe/" target="_blank"><i class="bi bi-instagram me-2"></i>Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-hr" />
+      <p class="footer-copy text-center">&copy; 2026 CommunityHub — Monroe Township, NJ</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="data.js"></script>
+  <script src="detail.js"></script>
+  <script src="animations.js" defer></script>
+<script src="emergency.js" defer></script>
+</body>
+</html>

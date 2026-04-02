@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>References | CommunityHub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@700&family=Playfair+Display:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="Main.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── References-page specific styles ── */
+    .ref-section {
+      padding: 56px 0;
+    }
+    .ref-section:nth-child(even) {
+      background-color: var(--clr-bg-alt);
+    }
+    .ref-section:nth-child(odd) {
+      background-color: var(--clr-bg);
+    }
+
+    /* Section heading band */
+    .ref-section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--clr-border);
+    }
+    .ref-section-icon {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .ref-section-header h3 {
+      font-size: 1.15rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--clr-heading);
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .ref-section-header p {
+      font-size: .82rem;
+      color: var(--clr-muted);
+      margin: 2px 0 0;
+    }
+
+    /* Citation card */
+    .cite-card {
+      background: var(--clr-surface);
+      border: 1.5px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: border-color var(--ease);
+    }
+    .cite-card:hover {
+      border-color: var(--clr-primary);
+    }
+    .cite-num {
+      width: 28px; height: 28px;
+      background: var(--clr-primary-faint);
+      color: var(--clr-primary-dk);
+      border-radius: 50%;
+      font-size: .78rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .cite-body { flex: 1; }
+    .cite-title {
+      font-weight: 700;
+      font-size: .92rem;
+      color: var(--clr-heading);
+      margin-bottom: 3px;
+    }
+    .cite-detail {
+      font-size: .84rem;
+      color: var(--clr-body);
+      margin-bottom: 4px;
+      line-height: 1.55;
+    }
+    .cite-url {
+      font-size: .8rem;
+      color: var(--clr-primary);
+      word-break: break-all;
+    }
+    .cite-url:hover { color: var(--clr-primary-lt); }
+    .cite-badge {
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cite-badge.lib    { background: #dbeafe; color: #1d4ed8; }
+    .cite-badge.image  { background: #fce7f3; color: #9d174d; }
+    .cite-badge.data   { background: #dcfce7; color: #16a34a; }
+    .cite-badge.font   { background: #fef3c7; color: #d97706; }
+    .cite-badge.tool   { background: #ede9fe; color: #7c3aed; }
+
+    /* Placeholder / add-your-own row */
+    .cite-placeholder {
+      background: var(--clr-bg-alt);
+      border: 1.5px dashed var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      color: var(--clr-muted);
+      font-size: .87rem;
+    }
+    .cite-placeholder i { font-size: 1.1rem; flex-shrink: 0; }
+
+    /* Competition doc card */
+    .doc-card {
+      background: var(--clr-surface);
+      border: 1.5px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 14px;
+      transition: border-color var(--ease), box-shadow var(--ease);
+    }
+    .doc-card:hover {
+      border-color: var(--clr-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .doc-icon {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-sm);
+      background: var(--clr-primary-faint);
+      color: var(--clr-primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .doc-info { flex: 1; }
+    .doc-info h6 {
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--clr-heading);
+      margin-bottom: 3px;
+    }
+    .doc-info p {
+      font-size: .83rem;
+      color: var(--clr-muted);
+      margin: 0;
+    }
+    .doc-status {
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .doc-status.complete   { background: #dcfce7; color: #16a34a; }
+    .doc-status.pending    { background: #fef3c7; color: #d97706; }
+    .doc-status.required   { background: #fee2e2; color: #dc2626; }
+
+    /* Student info table */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+    }
+    .info-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--clr-border);
+      color: var(--clr-body);
+    }
+    .info-table td:first-child {
+      font-weight: 700;
+      color: var(--clr-heading);
+      width: 38%;
+      white-space: nowrap;
+    }
+    .info-table tr:last-child td { border-bottom: none; }
+    .info-placeholder {
+      background: var(--clr-bg-alt);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-style: italic;
+      color: var(--clr-muted);
+      font-size: .82rem;
+    }
+
+    /* Copyright statement box */
+    .copyright-box {
+      background: var(--clr-surface);
+      border: 1.5px solid var(--clr-border);
+      border-left: 4px solid var(--clr-primary);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      font-size: .9rem;
+      color: var(--clr-body);
+      line-height: 1.7;
+    }
+    .copyright-box strong { color: var(--clr-heading); }
+  </style>
+  <link rel="stylesheet" href="animations.css" />
+<link rel="stylesheet" href="emergency.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════ NAVBAR ══════════════════════════════ -->
+  <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-geo-alt-fill brand-icon"></i>
+        <span class="brand-name">CommunityHub</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="bi bi-house me-1"></i>Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="resources.html">
+              <i class="bi bi-grid me-1"></i>Resources
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="map-calendar.html">
+              <i class="bi bi-map me-1"></i>Map &amp; Events
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="favorites.html">
+              <i class="bi bi-heart-fill me-1"></i>Saved
+            </a>
+          </li>
+                    <li class="nav-item"><a class="nav-link d-flex align-items-center gap-1" href="stats.html"><i class="bi bi-bar-chart-fill me-1"></i>Impact</a></li>
+<li class="nav-item">
+            <a class="nav-link" href="about.html">
+              <i class="bi bi-info-circle me-1"></i>About
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="references.html">
+              <i class="bi bi-journal-bookmark me-1"></i>References
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+  <section class="page-hero">
+    <div class="hero-mesh"></div>
+    <div class="container hero-content">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <span class="eyebrow-tag">TSA Webmaster 2026</span>
+          <h1 class="page-title">References &amp; Documentation</h1>
+          <p class="page-subtitle">Source citations for all content, libraries, and assets used in this project, plus required competition documents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ COMPETITION DOCS ══════════════════════════════ -->
+  <div class="ref-section">
+    <div class="container">
+      <div class="ref-section-header">
+        <div class="ref-section-icon cat-employment">📋</div>
+        <div>
+          <h3>Competition Documentation</h3>
+          <p>Required TSA Webmaster 2026 documents — fill in placeholders before submitting.</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-8">
+
+          <!-- Student Info -->
+          <div class="doc-card">
+            <div class="doc-icon"><i class="bi bi-person-badge"></i></div>
+            <div class="doc-info">
+              <h6>Team / Student Information</h6>
+              <p>Names, chapter number, school, and state as required on the title page.</p>
+            </div>
+            <span class="doc-status required">Fill In</span>
+          </div>
+
+          <div style="background:var(--clr-surface); border:1.5px solid var(--clr-border); border-radius:var(--radius-md); padding:0 0 4px; margin-bottom:14px; overflow:hidden;">
+            <table class="info-table">
+              <tr>
+                <td>Team Members</td>
+                <td><span class="info-placeholder">[ First Last, First Last, … ]</span></td>
+              </tr>
+              <tr>
+                <td>Chapter Number</td>
+                <td><span class="info-placeholder">[ TSA Chapter # ]</span></td>
+              </tr>
+              <tr>
+                <td>School Name</td>
+                <td><span class="info-placeholder">[ School Name ]</span></td>
+              </tr>
+              <tr>
+                <td>State</td>
+                <td><span class="info-placeholder">[ State ]</span></td>
+              </tr>
+              <tr>
+                <td>Event</td>
+                <td>Webmaster — TSA National TSA Conference 2026</td>
+              </tr>
+              <tr>
+                <td>Theme / Topic</td>
+                <td>Community Resource Hub — Monroe Township, NJ</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Plan of Work Log -->
+          <div class="doc-card">
+            <div class="doc-icon"><i class="bi bi-clipboard2-check"></i></div>
+            <div class="doc-info">
+              <h6>Plan of Work Log</h6>
+              <p>Document dates, tasks completed, and hours spent by each team member.</p>
+            </div>
+            <span class="doc-status pending">Pending</span>
+          </div>
+
+          <div style="background:var(--clr-surface); border:1.5px solid var(--clr-border); border-radius:var(--radius-md); overflow:hidden; margin-bottom:14px;">
+            <table class="w-100" style="border-collapse:collapse; font-size:.85rem;">
+              <thead>
+                <tr style="background:var(--clr-bg-alt);">
+                  <th style="padding:10px 14px; text-align:left; color:var(--clr-heading); font-weight:700; border-bottom:1.5px solid var(--clr-border);">Date</th>
+                  <th style="padding:10px 14px; text-align:left; color:var(--clr-heading); font-weight:700; border-bottom:1.5px solid var(--clr-border);">Task / Description</th>
+                  <th style="padding:10px 14px; text-align:left; color:var(--clr-heading); font-weight:700; border-bottom:1.5px solid var(--clr-border);">Member</th>
+                  <th style="padding:10px 14px; text-align:left; color:var(--clr-heading); font-weight:700; border-bottom:1.5px solid var(--clr-border);">Hours</th>
+                </tr>
+              </thead>
+              <tbody id="powBody">
+                <tr style="border-bottom:1px solid var(--clr-border);">
+                  <td style="padding:9px 14px; color:var(--clr-muted); font-style:italic;">MM/DD/YYYY</td>
+                  <td style="padding:9px 14px; color:var(--clr-muted); font-style:italic;">Add task description here</td>
+                  <td style="padding:9px 14px; color:var(--clr-muted); font-style:italic;">Name</td>
+                  <td style="padding:9px 14px; color:var(--clr-muted); font-style:italic;">0.0</td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--clr-border);">
+                  <td style="padding:9px 14px;"></td>
+                  <td style="padding:9px 14px;"></td>
+                  <td style="padding:9px 14px;"></td>
+                  <td style="padding:9px 14px;"></td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--clr-border);">
+                  <td style="padding:9px 14px;"></td>
+                  <td style="padding:9px 14px;"></td>
+                  <td style="padding:9px 14px;"></td>
+                  <td style="padding:9px 14px;"></td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--clr-border);">
+                  <td style="padding:9px 14px;"></td>
+                  <td style="padding:9px 14px;"></td>
+                  <td style="padding:9px 14px;"></td>
+                  <td style="padding:9px 14px;"></td>
+                </tr>
+                <tr>
+                  <td style="padding:9px 14px;"></td>
+                  <td style="padding:9px 14px;"></td>
+                  <td style="padding:9px 14px;"></td>
+                  <td style="padding:9px 14px;"></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr style="background:var(--clr-bg-alt); border-top:1.5px solid var(--clr-border);">
+                  <td colspan="3" style="padding:9px 14px; font-weight:700; color:var(--clr-heading);">Total Hours</td>
+                  <td style="padding:9px 14px; font-weight:700; color:var(--clr-heading);"><span class="info-placeholder">[ Total ]</span></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Copyright checklist -->
+          <div class="doc-card">
+            <div class="doc-icon"><i class="bi bi-shield-check"></i></div>
+            <div class="doc-info">
+              <h6>Copyright / Originality Statement</h6>
+              <p>Confirms all code is original and third-party assets are properly licensed.</p>
+            </div>
+            <span class="doc-status complete">Complete</span>
+          </div>
+
+          <!-- TSA Copyright Checklist image -->
+          <div style="margin-top:18px; background:var(--clr-surface); border:1.5px solid var(--clr-border); border-radius:var(--radius-md); overflow:hidden;">
+            <div style="padding:14px 18px 10px; border-bottom:1px solid var(--clr-border); display:flex; align-items:center; gap:10px;">
+              <i class="bi bi-file-earmark-check-fill" style="font-size:1.1rem; color:var(--clr-primary);"></i>
+              <span style="font-weight:700; font-size:.88rem; text-transform:uppercase; letter-spacing:.06em; color:var(--clr-heading);">TSA Student Copyright Checklist</span>
+              <a href="copyright-checklist.pdf" download style="margin-left:auto; font-size:.78rem; color:var(--clr-primary); text-decoration:none; display:flex; align-items:center; gap:5px;">
+                <i class="bi bi-download"></i> Download PDF
+              </a>
+            </div>
+            <div style="padding:16px; text-align:center;">
+              <img src="copyright-checklist.jpg" alt="TSA Student Copyright Checklist — signed and completed"
+                style="max-width:100%; border-radius:8px; box-shadow:0 2px 12px rgba(0,0,0,.18);">
+            </div>
+          </div>
+
+          <div class="copyright-box">
+            <strong>Originality Statement:</strong> All HTML, CSS, and JavaScript code in this project was written entirely by our team members. No code was copied from external sources beyond the documented third-party libraries listed in the References section below (Bootstrap 5, Leaflet.js, Bootstrap Icons, Google Fonts), all of which are used in accordance with their respective open-source licenses. All written content describing community resources is original. Resource data (names, addresses, phone numbers) is based on publicly available community directory information for Monroe Township, NJ. Any photographs used are either original, sourced from public domain, or used under an appropriate license as noted in the image citations below.
+          </div>
+
+        </div>
+
+        <div class="col-lg-4">
+          <div style="background:var(--clr-surface); border:1.5px solid var(--clr-border); border-radius:var(--radius-md); padding:22px;">
+            <p style="font-weight:700; font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; color:var(--clr-heading); margin-bottom:14px;">Checklist</p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <label style="display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--clr-body); cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--clr-primary); width:16px; height:16px;"> Team info filled in
+              </label>
+              <label style="display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--clr-body); cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--clr-primary); width:16px; height:16px;"> Plan of work log complete
+              </label>
+              <label style="display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--clr-body); cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--clr-primary); width:16px; height:16px;"> All sources cited below
+              </label>
+              <label style="display:flex; align-items:center; gap:10px; font-size:.88sm; color:var(--clr-body); cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--clr-primary); width:16px; height:16px;"> Image sources cited
+              </label>
+              <label style="display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--clr-body); cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--clr-primary); width:16px; height:16px;"> Originality statement reviewed
+              </label>
+              <label style="display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--clr-body); cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--clr-primary); width:16px; height:16px;"> All links tested and working
+              </label>
+              <label style="display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--clr-body); cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--clr-primary); width:16px; height:16px;"> Pages render on mobile
+              </label>
+              <label style="display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--clr-body); cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--clr-primary); width:16px; height:16px;"> Submitted to competition portal
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ THIRD-PARTY LIBRARIES ══════════════════════════════ -->
+  <div class="ref-section">
+    <div class="container">
+      <div class="ref-section-header">
+        <div class="ref-section-icon cat-housing">📦</div>
+        <div>
+          <h3>Third-Party Libraries &amp; Frameworks</h3>
+          <p>Open-source tools used in this project, with license information.</p>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+          <div class="cite-card">
+            <div class="cite-num">1</div>
+            <div class="cite-body">
+              <div class="cite-title">Bootstrap 5.3.3</div>
+              <div class="cite-detail">The Bootstrap Authors. <em>Bootstrap</em>. Version 5.3.3. Used for responsive grid layout, navbar, and utility classes throughout all pages.</div>
+              <a class="cite-url" href="https://getbootstrap.com" target="_blank">https://getbootstrap.com</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">License: MIT &bull; Accessed: 2026</div>
+            </div>
+            <span class="cite-badge lib">Library</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">2</div>
+            <div class="cite-body">
+              <div class="cite-title">Bootstrap Icons 1.11.3</div>
+              <div class="cite-detail">The Bootstrap Authors. <em>Bootstrap Icons</em>. Version 1.11.3. SVG icon set used throughout navigation, resource cards, and detail pages.</div>
+              <a class="cite-url" href="https://icons.getbootstrap.com" target="_blank">https://icons.getbootstrap.com</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">License: MIT &bull; Accessed: 2026</div>
+            </div>
+            <span class="cite-badge lib">Library</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">3</div>
+            <div class="cite-body">
+              <div class="cite-title">Leaflet.js 1.9.4</div>
+              <div class="cite-detail">Agafonkin, Vladimir. <em>Leaflet — a JavaScript library for interactive maps</em>. Version 1.9.4. Used for the interactive map on the Map &amp; Events page, including custom markers and geolocation.</div>
+              <a class="cite-url" href="https://leafletjs.com" target="_blank">https://leafletjs.com</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">License: BSD 2-Clause &bull; Accessed: 2026</div>
+            </div>
+            <span class="cite-badge lib">Library</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">4</div>
+            <div class="cite-body">
+              <div class="cite-title">IBM Plex Serif — Google Fonts</div>
+              <div class="cite-detail">IBM. <em>IBM Plex Serif</em>. Served via Google Fonts. Used for display headings and the site brand name.</div>
+              <a class="cite-url" href="https://fonts.google.com/specimen/IBM+Plex+Serif" target="_blank">https://fonts.google.com/specimen/IBM+Plex+Serif</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">License: SIL Open Font License 1.1 &bull; Accessed: 2026</div>
+            </div>
+            <span class="cite-badge font">Font</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">5</div>
+            <div class="cite-body">
+              <div class="cite-title">DM Sans — Google Fonts</div>
+              <div class="cite-detail">Colophon Foundry. <em>DM Sans</em>. Served via Google Fonts. Used for all body text and UI labels across the site.</div>
+              <a class="cite-url" href="https://fonts.google.com/specimen/DM+Sans" target="_blank">https://fonts.google.com/specimen/DM+Sans</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">License: SIL Open Font License 1.1 &bull; Accessed: 2026</div>
+            </div>
+            <span class="cite-badge font">Font</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">6</div>
+            <div class="cite-body">
+              <div class="cite-title">OpenStreetMap Contributors</div>
+              <div class="cite-detail">OpenStreetMap Contributors. <em>OpenStreetMap</em>. Map tile data used as the base layer in Leaflet.js via the default tile provider.</div>
+              <a class="cite-url" href="https://www.openstreetmap.org/copyright" target="_blank">https://www.openstreetmap.org/copyright</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">License: Open Database License (ODbL) &bull; Accessed: 2026</div>
+            </div>
+            <span class="cite-badge lib">Map Data</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ IMAGES ══════════════════════════════ -->
+  <div class="ref-section">
+    <div class="container">
+      <div class="ref-section-header">
+        <div class="ref-section-icon cat-family">🖼️</div>
+        <div>
+          <h3>Images &amp; Media</h3>
+          <p>Add a citation for each image used on the site. Replace the placeholders below.</p>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+          <div class="cite-card">
+            <div class="cite-num">7</div>
+            <div class="cite-body">
+              <div class="cite-title">Homepage Hero Background (<code>background.jpg</code>)</div>
+              <div class="cite-detail">Freeholdman12. <em>Monroe Twp. Municipal Complex</em>. 2021.</div>
+              <a class="cite-url" href="https://commons.wikimedia.org/wiki/File:Monroe_Twp._Municipal_Complex.jpg" target="_blank">commons.wikimedia.org/wiki/File:Monroe_Twp._Municipal_Complex.jpg</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0) — via Wikimedia Commons</div>
+            </div>
+            <span class="cite-badge image">Image</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">8</div>
+            <div class="cite-body">
+              <div class="cite-title">"What We're About" Card Photo (<code>about-park.jpg</code>)</div>
+              <div class="cite-detail">Mlaurenti. <em>Landscape at Thompson Park in Monroe Township</em>. 2007.</div>
+              <a class="cite-url" href="https://commons.wikimedia.org/wiki/File:Landscape_at_Thompson_Park_in_Monroe_Township.JPG" target="_blank">commons.wikimedia.org/wiki/File:Landscape_at_Thompson_Park_in_Monroe_Township.JPG</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Creative Commons Attribution-Share Alike 3.0 Unported (CC BY-SA 3.0) — via Wikimedia Commons</div>
+            </div>
+            <span class="cite-badge image">Image</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">9</div>
+            <div class="cite-body">
+              <div class="cite-title">Gallery Image 1 (<code>thing1.jpg</code>)</div>
+              <div class="cite-detail">Freeholdman12. <em>Youth of Monroe at a Track &amp; Field Meet</em>. 2020.</div>
+              <a class="cite-url" href="https://commons.wikimedia.org/wiki/File:Youth_of_Monroe_at_a_track_meet.jpg" target="_blank">commons.wikimedia.org/wiki/File:Youth_of_Monroe_at_a_track_meet.jpg</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0) — via Wikimedia Commons</div>
+            </div>
+            <span class="cite-badge image">Image</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">10</div>
+            <div class="cite-body">
+              <div class="cite-title">Gallery Image 2 (<code>thing2.jpg</code>)</div>
+              <div class="cite-detail">Freeholdman12. <em>55+ Community in Monroe, NJ</em>. 2020.</div>
+              <a class="cite-url" href="https://commons.wikimedia.org/wiki/File:55%2B_community_in_Monroe.jpg" target="_blank">commons.wikimedia.org/wiki/File:55%2B_community_in_Monroe.jpg</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0) — via Wikimedia Commons</div>
+            </div>
+            <span class="cite-badge image">Image</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">11</div>
+            <div class="cite-body">
+              <div class="cite-title">Gallery Image 3 (<code>thing3.jpg</code>)</div>
+              <div class="cite-detail">Mlaurenti. <em>Monroe Township, New Jersey (Nighttime View)</em>. 2007.</div>
+              <a class="cite-url" href="https://commons.wikimedia.org/wiki/File:Monroe_Township,_New_Jersey.JPG" target="_blank">commons.wikimedia.org/wiki/File:Monroe_Township,_New_Jersey.JPG</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Creative Commons Attribution-Share Alike 3.0 Unported (CC BY-SA 3.0) — via Wikimedia Commons</div>
+            </div>
+            <span class="cite-badge image">Image</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">12</div>
+            <div class="cite-body">
+              <div class="cite-title">Gallery Image 4 (<code>thing4.jpg</code>)</div>
+              <div class="cite-detail">Tedelman. <em>Forsgate Country Club, Monroe Township, NJ — Aerial View of Golf Course</em>. 2010.</div>
+              <a class="cite-url" href="https://commons.wikimedia.org/wiki/File:Fcc2.jpg" target="_blank">commons.wikimedia.org/wiki/File:Fcc2.jpg</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Public Domain — released by copyright holder via Wikimedia Commons</div>
+            </div>
+            <span class="cite-badge image">Image</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ CONTENT / DATA SOURCES ══════════════════════════════ -->
+  <div class="ref-section">
+    <div class="container">
+      <div class="ref-section-header">
+        <div class="ref-section-icon cat-education">📊</div>
+        <div>
+          <h3>Content &amp; Data Sources</h3>
+          <p>Sources for community resource information, addresses, and contact details.</p>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+          <div class="cite-card">
+            <div class="cite-num">13</div>
+            <div class="cite-body">
+              <div class="cite-title">Monroe Township Official Website</div>
+              <div class="cite-detail">Township of Monroe. <em>Monroe Township Official Website</em>. Source for township contact information, addresses, and municipal program details.</div>
+              <a class="cite-url" href="https://www.monroetwp.com" target="_blank">https://www.monroetwp.com</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Accessed: 2026</div>
+            </div>
+            <span class="cite-badge data">Data</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">14</div>
+            <div class="cite-body">
+              <div class="cite-title">Middlesex County Social Services</div>
+              <div class="cite-detail">Middlesex County. <em>Office of Human Services — Community Resources</em>. Source for county-level program eligibility, availability, and contact information.</div>
+              <a class="cite-url" href="https://www.middlesexcountynj.gov/government/departments/human-services" target="_blank">https://www.middlesexcountynj.gov</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Accessed: 2026</div>
+            </div>
+            <span class="cite-badge data">Data</span>
+          </div>
+
+
+          <div class="cite-card">
+            <div class="cite-num">15</div>
+            <div class="cite-body">
+              <div class="cite-title">Monroe Township Senior Center — Official Website</div>
+              <div class="cite-detail">Monroe Township Office of Senior Services. <em>Monroe Township Senior Center</em>. Source for program descriptions, services offered, eligibility requirements, hours of operation, and contact information for the Senior Center and affiliated Food Pantry.</div>
+              <a class="cite-url" href="https://www.mtseniorcenter.com" target="_blank">https://www.mtseniorcenter.com</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Accessed: 2026</div>
+            </div>
+            <span class="cite-badge data">Data</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">16</div>
+            <div class="cite-body">
+              <div class="cite-title">Elizabeth "Betty" Schneider Food Pantry — Official Page</div>
+              <div class="cite-detail">Monroe Township Senior Center. <em>Food Pantry</em>. Source for pantry eligibility criteria, application process, types of items distributed, and hours of operation for the township food pantry program.</div>
+              <a class="cite-url" href="https://www.mtseniorcenter.com/index.php/social-services/food-pantry" target="_blank">https://www.mtseniorcenter.com/index.php/social-services/food-pantry</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Accessed: 2026</div>
+            </div>
+            <span class="cite-badge data">Data</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">17</div>
+            <div class="cite-body">
+              <div class="cite-title">Monroe Township Public Library — Official Website</div>
+              <div class="cite-detail">Monroe Township Public Library. <em>Monroe Township Public Library</em>. Source for library services, hours, program offerings (children, teen, adult), available digital resources, and contact details.</div>
+              <a class="cite-url" href="https://www.monroetwplibrary.org" target="_blank">https://www.monroetwplibrary.org</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Accessed: 2026</div>
+            </div>
+            <span class="cite-badge data">Data</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">18</div>
+            <div class="cite-body">
+              <div class="cite-title">Recycle My Battery — Official Website</div>
+              <div class="cite-detail">Recycle My Battery. <em>Recycle My Battery — A Youth-Led Nonprofit</em>. Source for the organization's mission, founding background, community outreach programs, battery collection initiatives, and membership/chapter information.</div>
+              <a class="cite-url" href="https://recyclemybattery.org" target="_blank">https://recyclemybattery.org</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Accessed: 2026</div>
+            </div>
+            <span class="cite-badge data">Data</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">19</div>
+            <div class="cite-body">
+              <div class="cite-title">Monroe Township Parks &amp; Recreation — Official Website</div>
+              <div class="cite-detail">Monroe Township Parks &amp; Recreation Department. <em>Monroe Recreation</em>. Source for recreation programs, community center services, sports leagues, fitness classes, facility hours, and registration information.</div>
+              <a class="cite-url" href="https://monroerec.com" target="_blank">https://monroerec.com</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Accessed: 2026</div>
+            </div>
+            <span class="cite-badge data">Data</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">20</div>
+            <div class="cite-body">
+              <div class="cite-title">Hackensack Meridian Urgent Care — Monroe</div>
+              <div class="cite-detail">Hackensack Meridian Health. <em>Hackensack Meridian Urgent Care — Monroe Township</em>. Source for services offered, patient eligibility, hours of operation, accepted age ranges, and contact information for the urgent care facility.</div>
+              <a class="cite-url" href="https://www.hackensackmeridianhealth.org/en/locations/hackensack-meridian-urgent-care---monroe" target="_blank">https://www.hackensackmeridianhealth.org</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Accessed: 2026</div>
+            </div>
+            <span class="cite-badge data">Data</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">21</div>
+            <div class="cite-body">
+              <div class="cite-title">Monroe Township Emergency Medical Services — Official Page</div>
+              <div class="cite-detail">Township of Monroe. <em>Emergency Medical Services</em>. Source for EMS services, scope of care, personnel information, emergency contact protocols, and coordination with township emergency services.</div>
+              <a class="cite-url" href="https://www.monroetwp.com/index.php/emergency-medical-services" target="_blank">https://www.monroetwp.com/index.php/emergency-medical-services</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Accessed: 2026</div>
+            </div>
+            <span class="cite-badge data">Data</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">22</div>
+            <div class="cite-body">
+              <div class="cite-title">Neighbors Fundraising For Neighbors (NF4N) — Official Website</div>
+              <div class="cite-detail">Neighbors Fundraising For Neighbors. <em>NF4N — Monroe Township</em>. Source for organization mission, eligibility for assistance, types of financial and community support offered, and donation/volunteer information.</div>
+              <a class="cite-url" href="https://www.nf4n.org" target="_blank">https://www.nf4n.org</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Accessed: 2026</div>
+            </div>
+            <span class="cite-badge data">Data</span>
+          </div>
+
+          <div class="cite-card">
+            <div class="cite-num">23</div>
+            <div class="cite-body">
+              <div class="cite-title">First Health of Monroe — Official Website</div>
+              <div class="cite-detail">First Health of Monroe. <em>First Health of Monroe — Primary &amp; Urgent Care</em>. Source for clinic services, patient eligibility, appointment scheduling, hours of operation, and contact information.</div>
+              <a class="cite-url" href="https://firsthealthofmonroe.com" target="_blank">https://firsthealthofmonroe.com</a>
+              <div class="mt-1" style="font-size:.78rem; color:var(--clr-muted);">Accessed: 2026</div>
+            </div>
+            <span class="cite-badge data">Data</span>
+          </div>
+
+          <div class="cite-placeholder">
+            <i class="bi bi-plus-circle"></i>
+            <span>Add citations for any additional data sources, news articles, or reference materials used to build the resource directory.</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h5 class="footer-brand"><i class="bi bi-geo-alt-fill me-2"></i>CommunityHub</h5>
+          <p class="footer-text">Monroe Township Community Resource Hub — connecting residents with local organizations, programs, and services.</p>
+          <p class="footer-text" style="margin-top:6px;">1 Municipal Plaza, Monroe Township, NJ 08831 &bull; (732) 521-4400</p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="footer-heading">Navigate</h6>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="bi bi-house me-2"></i>Home</a></li>
+            <li><a href="resources.html"><i class="bi bi-grid me-2"></i>Resources</a></li>
+            <li><a href="map-calendar.html"><i class="bi bi-map me-2"></i>Map &amp; Events</a></li>
+            <li><a href="favorites.html"><i class="bi bi-heart me-2"></i>Saved Resources</a></li>
+            <li><a href="about.html"><i class="bi bi-info-circle me-2"></i>About</a></li>
+            <li><a href="references.html"><i class="bi bi-journal-bookmark me-2"></i>References</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="footer-heading">Contact</h6>
+          <ul class="footer-links">
+            <li><a href="tel:7325214400"><i class="bi bi-telephone me-2"></i>Main Office: 732-521-4400</a></li>
+            <li><a href="mailto:info@monroetwp.com"><i class="bi bi-envelope me-2"></i>info@monroetwp.com</a></li>
+            <li><a href="https://www.facebook.com/TownshipOfMonroe/" target="_blank"><i class="bi bi-facebook me-2"></i>Facebook</a></li>
+            <li><a href="https://www.instagram.com/thetownshipofmonroe/" target="_blank"><i class="bi bi-instagram me-2"></i>Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-hr" />
+      <p class="footer-copy text-center">&copy; 2026 CommunityHub — Monroe Township, NJ</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const nav = document.getElementById("mainNav");
+    if (nav) {
+      window.addEventListener("scroll", () => {
+        nav.style.boxShadow = window.scrollY > 5 ? "0 4px 28px rgba(0,0,0,.35)" : "";
+      }, { passive: true });
+    }
+  </script>
+  <script src="animations.js" defer></script>
+<script src="emergency.js" defer></script>
+</body>
+</html>
